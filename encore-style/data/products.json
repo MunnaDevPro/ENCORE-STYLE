@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Premium Cotton T-Shirt",
+    "price": 1200,
+    "discountPrice": 899,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+    "category": "Men",
+    "stock": 45,
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "Slim Fit Jeans",
+    "price": 2500,
+    "discountPrice": 1999,
+    "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400",
+    "category": "Men",
+    "stock": 30,
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Summer Floral Dress",
+    "price": 3200,
+    "discountPrice": 2499,
+    "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400",
+    "category": "Women",
+    "stock": 25,
+    "featured": true
+  },
+  {
+    "id": 4,
+    "name": "Premium Leather Jacket",
+    "price": 8500,
+    "discountPrice": 6999,
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
+    "category": "Men",
+    "stock": 12,
+    "featured": true
+  },
+  {
+    "id": 5,
+    "name": "Oversized Hoodie",
+    "price": 2200,
+    "discountPrice": 1799,
+    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400",
+    "category": "Men",
+    "stock": 40,
+    "featured": false
+  },
+  {
+    "id": 6,
+    "name": "Designer Handbag",
+    "price": 4500,
+    "discountPrice": 3799,
+    "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400",
+    "category": "Accessories",
+    "stock": 18,
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "Running Shoes",
+    "price": 3800,
+    "discountPrice": 2999,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+    "category": "Accessories",
+    "stock": 22,
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "Woolen Sweater",
+    "price": 3200,
+    "discountPrice": 2699,
+    "image": "https://images.unsplash.com/photo-1434389673356-aa39e4f8c24c?w=400",
+    "category": "Men",
+    "stock": 15,
+    "featured": false
+  }
+]
