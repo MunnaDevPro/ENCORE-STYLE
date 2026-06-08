@@ -5,225 +5,87 @@ import { useEffect, useState } from 'react';
 
 export default function HeroSection() {
   const [loaded, setLoaded] = useState(false);
-  useEffect(() => { setTimeout(() => setLoaded(true), 80); }, []);
+  useEffect(() => { const t = setTimeout(() => setLoaded(true), 100); return () => clearTimeout(t); }, []);
 
   return (
-    <>
-      <style>{`
-        .hero-wrapper {
-          position: relative;
-          min-height: 92vh;
-          display: flex;
-          align-items: center;
-          overflow: hidden;
-          background: #0a0a0a;
-        }
-        .hero-bg {
-          position: absolute;
-          inset: 0;
-          background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80');
-          background-size: cover;
-          background-position: center 30%;
-          opacity: 0.45;
-          transform: scale(1.04);
-          transition: transform 8s ease-out;
-        }
-        .hero-bg.loaded { transform: scale(1); }
-        .hero-overlay {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(
-            135deg,
-            rgba(0,0,0,0.85) 0%,
-            rgba(0,0,0,0.4) 60%,
-            rgba(227,30,36,0.12) 100%
-          );
-        }
-        .hero-inner {
-          position: relative;
-          z-index: 2;
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 6rem 2rem 4rem;
-          width: 100%;
-        }
-        .hero-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          background: rgba(227,30,36,0.15);
-          border: 1px solid rgba(227,30,36,0.4);
-          color: #E31E24;
-          font-size: 0.72rem;
-          font-weight: 700;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          padding: 6px 16px;
-          border-radius: 100px;
-          margin-bottom: 1.8rem;
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
-        }
-        .hero-badge.loaded { opacity: 1; transform: translateY(0); }
-        .hero-badge-dot {
-          width: 6px; height: 6px;
-          background: #E31E24;
-          border-radius: 50%;
-          animation: pulse-dot 1.6s infinite;
-        }
-        @keyframes pulse-dot {
-          0%,100% { opacity:1; transform:scale(1); }
-          50% { opacity:0.5; transform:scale(0.7); }
-        }
-        .hero-title {
-          font-family: 'Playfair Display', Georgia, serif;
-          font-size: clamp(2.8rem, 7vw, 5.5rem);
-          font-weight: 800;
-          color: #fff;
-          line-height: 1.08;
-          letter-spacing: -0.02em;
-          margin: 0 0 1.4rem;
-          max-width: 700px;
-          opacity: 0;
-          transform: translateY(30px);
-          transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
-        }
-        .hero-title.loaded { opacity: 1; transform: translateY(0); }
-        .hero-title-accent {
-          color: #E31E24;
-          display: block;
-        }
-        .hero-subtitle {
-          font-size: clamp(1rem, 2vw, 1.18rem);
-          color: rgba(255,255,255,0.72);
-          max-width: 480px;
-          line-height: 1.7;
-          margin: 0 0 2.4rem;
-          font-weight: 400;
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
-        }
-        .hero-subtitle.loaded { opacity: 1; transform: translateY(0); }
-        .hero-cta-row {
-          display: flex;
-          align-items: center;
-          gap: 1.2rem;
-          flex-wrap: wrap;
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease 0.55s, transform 0.6s ease 0.55s;
-        }
-        .hero-cta-row.loaded { opacity: 1; transform: translateY(0); }
-        .btn-hero-primary {
-          background: #E31E24;
-          color: #fff;
-          border: none;
-          padding: 14px 34px;
-          font-size: 0.92rem;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          border-radius: 4px;
-          cursor: pointer;
-          text-decoration: none;
-          display: inline-block;
-          transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-          box-shadow: 0 4px 24px rgba(227,30,36,0.35);
-        }
-        .btn-hero-primary:hover {
-          background: #c0181d;
-          transform: translateY(-2px);
-          box-shadow: 0 8px 32px rgba(227,30,36,0.45);
-        }
-        .btn-hero-ghost {
-          color: rgba(255,255,255,0.88);
-          border: 1px solid rgba(255,255,255,0.3);
-          padding: 13px 28px;
-          font-size: 0.88rem;
-          font-weight: 600;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          border-radius: 4px;
-          cursor: pointer;
-          text-decoration: none;
-          display: inline-block;
-          transition: border-color 0.2s, color 0.2s, background 0.2s;
-          background: transparent;
-        }
-        .btn-hero-ghost:hover {
-          border-color: rgba(255,255,255,0.7);
-          color: #fff;
-          background: rgba(255,255,255,0.06);
-        }
-        .hero-stats {
-          display: flex;
-          gap: 2.5rem;
-          margin-top: 4rem;
-          padding-top: 2rem;
-          border-top: 1px solid rgba(255,255,255,0.1);
-          flex-wrap: wrap;
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease 0.7s, transform 0.6s ease 0.7s;
-        }
-        .hero-stats.loaded { opacity: 1; transform: translateY(0); }
-        .hero-stat-num {
-          font-family: 'Playfair Display', serif;
-          font-size: 1.8rem;
-          font-weight: 700;
-          color: #fff;
-          line-height: 1;
-        }
-        .hero-stat-label {
-          font-size: 0.75rem;
-          color: rgba(255,255,255,0.5);
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          margin-top: 4px;
-        }
-        @media (max-width: 600px) {
-          .hero-inner { padding: 5rem 1.2rem 3rem; }
-          .hero-stats { gap: 1.5rem; margin-top: 2.5rem; }
-          .hero-stat-num { font-size: 1.4rem; }
-        }
-      `}</style>
-      <div className="hero-wrapper">
-        <div className={`hero-bg${loaded ? ' loaded' : ''}`} />
-        <div className="hero-overlay" />
-        <div className="hero-inner">
-          <div className={`hero-badge${loaded ? ' loaded' : ''}`}>
-            <span className="hero-badge-dot" />
-            New Collection 2025
-          </div>
-          <h1 className={`hero-title${loaded ? ' loaded' : ''}`}>
-            Define Your
-            <span className="hero-title-accent">Signature Style</span>
-          </h1>
-          <p className={`hero-subtitle${loaded ? ' loaded' : ''}`}>
-            Premium fashion for the modern generation — curated collections that speak before you do.
-          </p>
-          <div className={`hero-cta-row${loaded ? ' loaded' : ''}`}>
-            <Link href="/shop" className="btn-hero-primary">Shop Collection</Link>
-            <Link href="/about" className="btn-hero-ghost">Our Story</Link>
-          </div>
-          <div className={`hero-stats${loaded ? ' loaded' : ''}`}>
-            <div>
-              <div className="hero-stat-num">500+</div>
-              <div className="hero-stat-label">Products</div>
+    <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-[#0c0c0e]">
+      {/* BG image */}
+      <div
+        className={`absolute inset-0 bg-cover bg-[center_30%] transition-transform duration-[8000ms] ease-out ${loaded ? 'scale-100' : 'scale-[1.04]'}`}
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80')`,
+          opacity: 0.4,
+        }}
+      />
+      {/* Overlays */}
+      <div className="absolute inset-0 bg-gradient-to-br from-black/95 via-black/50 to-[#C8102E]/15" />
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMDAnIGhlaWdodD0nMjAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==')] opacity-[0.035] pointer-events-none" />
+      {/* Decorative Blur */}
+      <div className={`absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#C8102E]/20 rounded-full blur-[120px] transition-opacity duration-[3000ms] ${loaded ? 'opacity-100' : 'opacity-0'}`} />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 py-20 w-full">
+        {/* Badge */}
+        <div
+          className={`inline-flex items-center gap-2 border border-[#C8102E]/40 bg-[#C8102E]/12 text-[#C8102E] text-[0.7rem] font-bold tracking-[0.18em] uppercase px-4 py-1.5 rounded-full mb-7 transition-all duration-700 delay-100 ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] pulse-dot" />
+          New Collection 2025
+        </div>
+
+        {/* Title */}
+        <h1
+          className={`font-display text-[clamp(2.8rem,7.5vw,5.8rem)] font-bold text-white leading-[1.06] tracking-[-0.02em] max-w-[680px] mb-5 transition-all duration-700 delay-200 ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+        >
+          Define Your
+          <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#C8102E] to-[#ff4d6d]">Signature Style</span>
+        </h1>
+
+        {/* Subtitle */}
+        <p
+          className={`text-white/65 text-[1rem] sm:text-[1.1rem] max-w-[440px] leading-[1.75] mb-9 transition-all duration-700 delay-[320ms] ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+        >
+          Premium fashion for the modern generation — curated collections that speak before you do.
+        </p>
+
+        {/* CTA row */}
+        <div
+          className={`flex flex-wrap items-center gap-4 transition-all duration-700 delay-[440ms] ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+        >
+          <Link
+            href="/shop"
+            className="group relative inline-flex items-center gap-2 bg-[#C8102E] text-white text-[0.85rem] font-semibold tracking-[0.07em] uppercase px-8 py-3.5 rounded overflow-hidden transition-all duration-300 shadow-[0_4px_20px_rgba(200,16,46,0.35)] hover:shadow-[0_8px_30px_rgba(200,16,46,0.55)] hover:-translate-y-0.5"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+            Shop Collection
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
+              <path d="M1 7h12M7 1l6 6-6 6"/>
+            </svg>
+          </Link>
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 border border-white/25 hover:border-white/70 text-white/80 hover:text-white text-[0.82rem] font-medium tracking-[0.06em] uppercase px-6 py-3.5 rounded transition-all duration-300 hover:bg-white/[0.08] hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+          >
+            Our Story
+          </Link>
+        </div>
+
+        {/* Stats */}
+        <div
+          className={`flex flex-wrap gap-x-10 gap-y-4 mt-14 pt-7 border-t border-white/[0.1] transition-all duration-700 delay-[560ms] ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+        >
+          {[
+            { num: '500+', label: 'Products' },
+            { num: '10K+', label: 'Happy Customers' },
+            { num: '100%', label: 'Premium Quality' },
+          ].map(s => (
+            <div key={s.label}>
+              <div className="font-display text-[1.9rem] font-bold text-white leading-none">{s.num}</div>
+              <div className="text-[0.72rem] text-white/45 uppercase tracking-[0.1em] mt-1">{s.label}</div>
             </div>
-            <div>
-              <div className="hero-stat-num">10K+</div>
-              <div className="hero-stat-label">Happy Customers</div>
-            </div>
-            <div>
-              <div className="hero-stat-num">100%</div>
-              <div className="hero-stat-label">Premium Quality</div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
 }

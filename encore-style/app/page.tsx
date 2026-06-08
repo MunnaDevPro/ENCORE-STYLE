@@ -3,139 +3,53 @@ import HeroSection from '@/components/HeroSection';
 import ProductsSection from '@/components/ProductsSection';
 import CategorySection from '@/components/CategorySection';
 import TrustStrip from '@/components/TrustStrip';
+import Link from 'next/link';
 
 export default function HomePage() {
-  const featured = productsData.filter(p => p.featured);
+  const featured = (productsData as any[]).filter(p => p.featured);
   return (
     <>
-      <style>{`
-        .home-featured-section {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 3rem 1.5rem 5rem;
-        }
-        .home-section-overline {
-          font-size: 0.72rem;
-          font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
-          color: #E31E24;
-          margin-bottom: 0.5rem;
-          text-align: center;
-        }
-        .home-section-title {
-          font-family: 'Playfair Display', Georgia, serif;
-          font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-          font-weight: 700;
-          color: #111;
-          margin: 0 0 2.5rem;
-          text-align: center;
-        }
-        .btn-outline-dark {
-          display: inline-block;
-          padding: 13px 36px;
-          border: 2px solid #111;
-          color: #111;
-          font-weight: 700;
-          font-size: 0.85rem;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          text-decoration: none;
-          border-radius: 4px;
-          transition: background 0.2s, color 0.2s;
-        }
-        .btn-outline-dark:hover {
-          background: #111;
-          color: #fff;
-        }
-        .home-promo-banner {
-          background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 100%);
-          padding: 4rem 1.5rem;
-          text-align: center;
-          position: relative;
-          overflow: hidden;
-        }
-        .home-promo-glow {
-          position: absolute;
-          inset: 0;
-          background-image: radial-gradient(circle at 70% 50%, rgba(227,30,36,0.08) 0%, transparent 60%);
-          pointer-events: none;
-        }
-        .home-promo-inner {
-          position: relative;
-          z-index: 1;
-          max-width: 600px;
-          margin: 0 auto;
-        }
-        .home-promo-overline {
-          font-size: 0.72rem;
-          font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
-          color: #E31E24;
-          margin-bottom: 0.8rem;
-        }
-        .home-promo-title {
-          font-family: 'Playfair Display', Georgia, serif;
-          font-size: clamp(1.8rem, 4vw, 3rem);
-          font-weight: 800;
-          color: #fff;
-          margin: 0 0 1rem;
-          line-height: 1.15;
-        }
-        .home-promo-sub {
-          color: rgba(255,255,255,0.6);
-          font-size: 1rem;
-          margin-bottom: 2rem;
-          line-height: 1.6;
-        }
-        .btn-promo {
-          display: inline-block;
-          background: #E31E24;
-          color: #fff;
-          padding: 14px 36px;
-          font-weight: 700;
-          font-size: 0.88rem;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          text-decoration: none;
-          border-radius: 4px;
-          box-shadow: 0 4px 24px rgba(227,30,36,0.35);
-          transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-        }
-        .btn-promo:hover {
-          background: #c0181d;
-          transform: translateY(-2px);
-          box-shadow: 0 8px 32px rgba(227,30,36,0.45);
-        }
-      `}</style>
-
       <HeroSection />
       <TrustStrip />
       <CategorySection />
 
       {/* Featured Products */}
-      <section className="home-featured-section">
-        <p className="home-section-overline">Handpicked For You</p>
-        <h2 className="home-section-title">Featured Products</h2>
-        <ProductsSection products={featured} />
-        <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-          <a href="/shop" className="btn-outline-dark">View All Products</a>
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16">
+        <div className="text-center mb-10">
+          <p className="text-[0.7rem] font-bold tracking-[0.22em] uppercase text-[#C8102E] mb-2">Handpicked For You</p>
+          <h2 className="font-display text-[clamp(1.6rem,3.5vw,2.4rem)] font-semibold text-[#111318]">Featured Products</h2>
+        </div>
+        <ProductsSection products={featured as any} />
+        <div className="text-center mt-10">
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 border-2 border-[#111318] text-[#111318] hover:bg-[#111318] hover:text-white text-[0.82rem] font-bold tracking-[0.1em] uppercase px-8 py-3 rounded transition-all duration-200"
+          >
+            View All Products
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M1 7h12M7 1l6 6-6 6"/>
+            </svg>
+          </Link>
         </div>
       </section>
 
       {/* Promo Banner */}
-      <div className="home-promo-banner">
-        <div className="home-promo-glow" />
-        <div className="home-promo-inner">
-          <p className="home-promo-overline">Limited Time Offer</p>
-          <h2 className="home-promo-title">
-            Up to 30% Off <br />This Season
+      <div className="relative bg-[#0a0a0a] py-20 px-6 text-center overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(200,16,46,0.1)_0%,transparent_65%)] pointer-events-none" />
+        <div className="relative z-10 max-w-[560px] mx-auto">
+          <p className="text-[0.7rem] font-bold tracking-[0.22em] uppercase text-[#C8102E] mb-3">Limited Time Offer</p>
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.2rem)] font-bold text-white mb-4 leading-tight">
+            Up to 30% Off<br />This Season
           </h2>
-          <p className="home-promo-sub">
+          <p className="text-white/50 text-[0.95rem] leading-relaxed mb-8">
             Explore our curated sale collection — premium fashion at prices that make sense.
           </p>
-          <a href="/shop" className="btn-promo">Shop Sale</a>
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#a00c24] text-white text-[0.85rem] font-semibold tracking-[0.07em] uppercase px-8 py-3.5 rounded transition-all duration-200 shadow-[0_4px_20px_rgba(200,16,46,0.35)] hover:shadow-[0_8px_28px_rgba(200,16,46,0.45)] hover:-translate-y-0.5"
+          >
+            Shop Sale
+          </Link>
         </div>
       </div>
     </>

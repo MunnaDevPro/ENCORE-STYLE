@@ -51,7 +51,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return [...prev, { id: product.id, name: product.name, price: product.price, discountPrice: product.discountPrice, image: product.image, quantity: 1 }];
     });
     showToast('✓ Added to cart');
-    setIsCartOpen(true);
   }, [showToast]);
 
   const removeFromCart = useCallback((id: number) => {
